@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<specification xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ballotUrl="http://hl7.org/fhir/us/smp/2024Sep" ciUrl="https://build.fhir.org/ig/HL7/smp" defaultVersion="1.0.0" defaultWorkgroup="pharm" gitUrl="https://github.com/HL7/smp-ig" url="http://hl7.org/fhir/us/smp">
-<version code="current" url="https://build.fhir.org/ig/HL7/smp"/>
+<specification xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ballotUrl="http://hl7.org/fhir/us/smp/2024Sep" ciUrl="https://build.fhir.org/ig/HL7/smp-ig" defaultVersion="1.0.0" defaultWorkgroup="pharm" gitUrl="https://github.com/HL7/smp-ig" url="http://hl7.org/fhir/us/smp">
+<version code="current" url="https://build.fhir.org/ig/HL7/smp-ig"/>
 <version code="1.0.0" url="http://hl7.org/fhir/us/smp/STU1"/>
 <version code="1.0.0-ballot" url="http://hl7.org/fhir/us/smp/2024Sep"/>
 <artifactPageExtension value="-definitions"/>
@@ -14,6 +14,7 @@
 <artifact id="Practitioner/examplePractitioner" key="Practitioner-examplePractitioner" name="Example Practitioner - Primary Care Physician"/>
 <artifact id="DocumentReference/Example-DocumentReference-PatientSummary20250709093054" key="DocumentReference-Example-DocumentReference-PatientSummary20250709093054" name="Example-DocumentReference-PatientSummary20250709093054"/>
 <artifact id="List/smp-medlist-1" key="List-smp-medlist-1" name="Hospital Medication Administration List"/>
+<artifact id="Organization/org-ED-Metro-Hospital" key="Organization-org-ED-Metro-Hospital" name="Metro Hospital Emergency Department"/>
 <artifact id="List/smp-medlist-2" key="List-smp-medlist-2" name="Primary Care Medication List"/>
 <artifact id="StructureDefinition/smp-map-composition" key="StructureDefinition-smp-map-composition" name="SMP Composition Medication Action Plan"/>
 <artifact id="Composition/Example-SMP-MAPComposition-01" key="Composition-Example-SMP-MAPComposition-01" name="SMP Medication Action Plan for examplePatient"/>

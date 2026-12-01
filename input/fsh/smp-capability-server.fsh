@@ -67,29 +67,21 @@ Usage: #definition
   * resource[+]
     * type = #Bundle
     * supportedProfile[0] = $smp-bundle
-    * documentation = "Bundle Medication List profile (type=collection) supports retrieval and submission of medication list bundles."
-  * insert CSinteraction(#MAY, #read, [[Allows retrieval of collection-type medication list bundles from a repository. If the smp-query operation on List is implemented, this capability becomes mandatory.]])
-  * insert CSinteraction(#MAY, #create, [[Allows submission of collection-type medication list bundles to a repository.]])
-  * resource[+]
-    * type = #Bundle
-    * supportedProfile[0] = $smp-bundle-tx
-    * documentation = "Bundle Medication List Maintenance profile (type=transaction) is a processing instruction and is not persisted as a readable/creatable Bundle resource."
-    * operation[+]
-      * extension.url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
-      * extension.valueCode = #MAY
-      * name = "smp-query"
-      * definition = "http://hl7.org/fhir/us/smp/OperationDefinition/smp-operation-retrieve"
-      * documentation = "Operation used to retrieve individual patient's medication history"
-    * operation[+]
-      * extension.url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
-      * extension.valueCode = #MAY
-      * name = "smp-submit"
-      * definition = "http://hl7.org/fhir/us/smp/OperationDefinition/smp-operation-submit"
-      * documentation = "Operation used to submit individual patient's medication list for storage"
-  * resource[+]
-    * type = #Bundle
-    * supportedProfile[0] = $smp-bundle-map
-    * documentation = "Bundle Medication Action Plan profile (type=document) supports retrieval and submission of medication action plan bundles."
-  * insert CSinteraction(#MAY, #read, [[Allows retrieval of medication action plan document bundles from a repository.]])
-  * insert CSinteraction(#MAY, #create, [[Allows submission of medication action plan document bundles to a repository.]])
+    * supportedProfile[+] = $smp-bundle-tx
+    * supportedProfile[+] = $smp-bundle-map
+    * documentation = "The Bundle Medication List profile (type=collection) and Bundle Medication Action Plan profile (type=document) support retrieval and submission of medication list and medication action plan bundles, respectively. The Bundle Medication List Maintenance profile (type=transaction) is a processing instruction and is not persisted as a readable/creatable Bundle resource."
+  * insert CSinteraction(#MAY, #read, [[Allows retrieval of collection-type medication list bundles and medication action plan document bundles from a repository. These read capabilities do not apply to transaction bundles. Retrieval of collection-type medication list bundles becomes mandatory if the system-level smp-query operation is implemented.]])
+  * insert CSinteraction(#MAY, #create, [[Allows submission of collection-type medication list bundles and medication action plan document bundles to a repository. This create interaction does not apply to transaction bundles; smp-submit accepts transaction bundles as processing instructions rather than creating a persisted Bundle resource.]])
 
+  * operation[+]
+    * extension.url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+    * extension.valueCode = #MAY
+    * name = "smp-query"
+    * definition = "http://hl7.org/fhir/us/smp/OperationDefinition/smp-operation-retrieve"
+    * documentation = "System-level operation to retrieve an individual patient's medication history. The output Parameters profile restricts smp-medication-data to the Bundle Medication List profile (type=collection)."
+  * operation[+]
+    * extension.url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+    * extension.valueCode = #MAY
+    * name = "smp-submit"
+    * definition = "http://hl7.org/fhir/us/smp/OperationDefinition/smp-operation-submit"
+    * documentation = "System-level operation to submit an individual patient's medication list for storage. The input Parameters profile restricts smp-medication-data to the Bundle Medication List Maintenance profile (type=transaction); collection and medication action plan document bundles are not accepted by this operation."

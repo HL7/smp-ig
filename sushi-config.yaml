@@ -24,16 +24,19 @@ fhirVersion: 4.0.1
 dependencies:
   hl7.fhir.us.core: 8.0.1
   hl7.fhir.us.core.v700:
+    uri: http://hl7.org/fhir/us/core/v700/ImplementationGuide/hl7.fhir.us.core.v700
     version: 7.0.0
     id: uscore7
     reason: |
       Needed for systems supporting USCDI v4
   hl7.fhir.us.core.v610:
+    uri: http://hl7.org/fhir/us/core/v610/ImplementationGuide/hl7.fhir.us.core.v610
     version: 6.1.0
     id: uscore6
     reason: |
       Needed for systems supporting USCDI v3
   hl7.fhir.us.core.v311:
+    uri: http://hl7.org/fhir/us/core/v311/ImplementationGuide/hl7.fhir.us.core.v311
     version: 3.1.1
     id: uscore3
     reason: |
@@ -47,7 +50,7 @@ dependencies:
 parameters:
   shownav: 'true'
   show-inherited-invariants: false
-#  path-expansion-params: '../../exp-params.json'  # Commented out - causes invalid extension reference error
+  path-expansion-params: '../../exp-params.json'
 copyrightYear: 2023+
 releaseLabel: STU 1
 extension:
