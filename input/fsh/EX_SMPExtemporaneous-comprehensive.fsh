@@ -1,6 +1,6 @@
 // Standalone published examples for the compounded profiles and their extensions.
 // Uses aliases and parent profiles from the SMP FSH tank.
-// Synthetic scenario: see compounded-preparations-guide.md.
+// Synthetic scenario: see compounded-preparations.md.
 
 Instance: extcomp-patient-1
 InstanceOf: $us-core-patient
@@ -41,16 +41,9 @@ Usage: #example
 Title: "Compounded Preparation - DocumentReference (formula-1)"
 Description: "Synthetic DocumentReference example supporting the compounded preparation care-transition scenario."
 * status = #current
-* type.text = "Validated compounding formula / monograph"
-* masterIdentifier.system = "http://example.org/formula-registry"
-* masterIdentifier.value = "OMEP-2-SUSP-REV-3"
-* description = "Synthetic pharmacy-controlled formula revision 3; the attachment URL is illustrative and is not a validated manufacturing protocol."
-* date = "2026-08-15T09:00:00-04:00"
-* author[0] = Reference(extcomp-pharmacist)
+* type.text = "Example compounding monograph"
 * custodian = Reference(extcomp-pharmacy-1)
-* content[0].attachment.contentType = #"text/html"
-* content[0].attachment.url = "https://example.org/formulas/omeprazole-2mg-ml"
-* content[0].attachment.title = "Illustrative omeprazole 2 mg/mL formula reference"
+* insert ExampleCompoundingMonograph
 
 Instance: extcomp-ingredient-api
 InstanceOf: SMPCompoundedIngredient
@@ -58,14 +51,14 @@ Usage: #example
 Title: "Compounded Preparation - Substance (ingredient-api)"
 Description: "Synthetic Substance example supporting the compounded preparation care-transition scenario."
 * identifier[0].system = "http://example.org/ingredient-catalog"
-* identifier[0].value = "ING-OMEP"
+* identifier[0].value = "ING-TOPIRAMATE"
 * code.coding[0].system = $rxnorm
-* code.coding[0].code = #7646
-* code.coding[0].display = "omeprazole"
-* code.text = "omeprazole"
+* code.coding[0].code = #38404
+* code.coding[0].display = "topiramate"
+* code.text = "Topiramate powder"
 * description = "Active ingredient source material; this instance identifies the source container used for traceability."
 * instance[0].identifier.system = "http://example.org/source-lot"
-* instance[0].identifier.value = "API-OMEP-2026-042"
+* instance[0].identifier.value = "API-TOPIRAMATE-2026-042"
 * instance[0].expiry = "2027-03-31T23:59:59-04:00"
 * instance[0].quantity.value = 5
 * instance[0].quantity.unit = "g"
@@ -79,8 +72,8 @@ Title: "Compounded Preparation - Substance (ingredient-vehicle)"
 Description: "Synthetic Substance example supporting the compounded preparation care-transition scenario."
 * identifier[0].system = "http://example.org/ingredient-catalog"
 * identifier[0].value = "ING-VEHICLE-01"
-* code.text = "Oral suspension vehicle, sugar-free"
-* description = "Inactive vehicle; actual product selection and handling are pharmacy-specific."
+* code.text = "Ora-Sweet and Ora-Plus vehicle (1:1)"
+* description = "Inactive oral suspension vehicle used in this fictional preparation."
 * instance[0].identifier.system = "http://example.org/source-lot"
 * instance[0].identifier.value = "VEH-2026-118"
 * instance[0].expiry = "2027-01-31T23:59:59-05:00"
@@ -95,18 +88,18 @@ Usage: #example
 Title: "Compounded Preparation - Medication (compound-med-1)"
 Description: "Synthetic Medication example supporting the compounded preparation care-transition scenario."
 * extension[formulaSource].valueReference = Reference(extcomp-formula-1)
-* extension[preparationInstructions].valueString = "Use the pharmacy-controlled formula revision identified by formulaSource. The final product is labeled for this patient; detailed preparation steps remain in the pharmacy record."
+* extension[preparationInstructions].valueString = "Refer to the pharmacy-controlled formula and batch record for preparation details. The formulaSource attachment illustrates the monograph format."
 * extension[storageInstructions].valueString = "Keep in the original labeled container and follow the dispensing pharmacy label for temperature, handling, and discard instructions. Contact the pharmacy if those instructions are missing."
 * identifier[0].system = "http://example.org/compound-lot"
 * identifier[0].value = "CMP-2026-0901"
-* code.coding[0] = http://example.org/compound-catalog#OMEP-2-SUSP "Omeprazole 2 mg/mL oral suspension"
-* code.text = "Compoundedly prepared omeprazole 2 mg/mL oral suspension"
+* code.coding[0] = http://example.org/compound-catalog#TOPIRAMATE-20-SUSP "Topiramate 20 mg/mL oral suspension"
+* code.text = "Compounded topiramate 20 mg/mL oral suspension"
 * status = #active
 * form.text = "Oral suspension"
 * ingredient[0].itemReference = Reference(extcomp-ingredient-api)
-* ingredient[0].itemReference.display = "omeprazole"
+* ingredient[0].itemReference.display = "topiramate"
 * ingredient[0].isActive = true
-* ingredient[0].strength.numerator.value = 2
+* ingredient[0].strength.numerator.value = 20
 * ingredient[0].strength.numerator.unit = "mg"
 * ingredient[0].strength.numerator.system = UOM
 * ingredient[0].strength.numerator.code = #mg
@@ -115,7 +108,7 @@ Description: "Synthetic Medication example supporting the compounded preparation
 * ingredient[0].strength.denominator.system = UOM
 * ingredient[0].strength.denominator.code = #mL
 * ingredient[1].itemReference = Reference(extcomp-ingredient-vehicle)
-* ingredient[1].itemReference.display = "Oral suspension vehicle, sugar-free"
+* ingredient[1].itemReference.display = "Ora-Sweet and Ora-Plus vehicle (1:1)"
 * ingredient[1].isActive = false
 * batch.lotNumber = "CMP-2026-0901"
 * batch.expirationDate = "2026-10-01T23:59:59-04:00"
@@ -125,15 +118,16 @@ InstanceOf: SMPCompoundedMedicationRequest
 Usage: #example
 Title: "Compounded Preparation - MedicationRequest (request-1)"
 Description: "Synthetic MedicationRequest example supporting the compounded preparation care-transition scenario."
-* extension[preparationReason].valueCodeableConcept.text = "Unable to swallow solid oral dosage forms"
+* extension[preparationReason].valueCodeableConcept.text = "Unable to swallow solid oral dosage forms and needs to continue the established 20 mg/mL suspension"
 * status = #active
 * intent = #order
 * medicationReference = Reference(extcomp-compound-med-1)
 * subject = Reference(extcomp-patient-1)
 * authoredOn = "2026-08-31"
 * requester = Reference(extcomp-requester-1)
-* dosageInstruction[0].text = "Take 5 mL by mouth once daily."
-* dosageInstruction[0].timing.repeat.frequency = 1
+* reasonCode[0].text = "Seizure control"
+* dosageInstruction[0].text = "Take 5 mL by mouth twice daily."
+* dosageInstruction[0].timing.repeat.frequency = 2
 * dosageInstruction[0].timing.repeat.period = 1
 * dosageInstruction[0].timing.repeat.periodUnit = #d
 * dosageInstruction[0].route.text = "Oral route"
@@ -145,7 +139,7 @@ Description: "Synthetic MedicationRequest example supporting the compounded prep
 * dispenseRequest.quantity.unit = "mL"
 * dispenseRequest.quantity.system = UOM
 * dispenseRequest.quantity.code = #mL
-* dispenseRequest.expectedSupplyDuration.value = 24
+* dispenseRequest.expectedSupplyDuration.value = 12
 * dispenseRequest.expectedSupplyDuration.unit = "days"
 * dispenseRequest.expectedSupplyDuration.system = UOM
 * dispenseRequest.expectedSupplyDuration.code = #d
@@ -171,8 +165,8 @@ Description: "Synthetic MedicationDispense example supporting the compounded pre
 * quantity.code = #mL
 * whenPrepared = "2026-09-01T09:15:00-04:00"
 * whenHandedOver = "2026-09-01T14:30:00-04:00"
-* dosageInstruction[0].text = "Take 5 mL by mouth once daily."
-* dosageInstruction[0].timing.repeat.frequency = 1
+* dosageInstruction[0].text = "Take 5 mL by mouth twice daily."
+* dosageInstruction[0].timing.repeat.frequency = 2
 * dosageInstruction[0].timing.repeat.period = 1
 * dosageInstruction[0].timing.repeat.periodUnit = #d
 * dosageInstruction[0].route.text = "Oral route"
@@ -195,8 +189,9 @@ Description: "Synthetic MedicationStatement example supporting the compounded pr
 * dateAsserted = "2026-09-02T10:00:00-04:00"
 * note[0].text = "At care-transition reconciliation, Avery Clinician confirmed the pharmacy label, concentration, dose volume, batch, and discard date with Jordan and the pharmacy. No change to the order was made."
 * informationSource = Reference(extcomp-requester-1)
-* dosage[0].text = "Take 5 mL by mouth once daily."
-* dosage[0].timing.repeat.frequency = 1
+* reasonCode[0].text = "Seizure control"
+* dosage[0].text = "Take 5 mL by mouth twice daily."
+* dosage[0].timing.repeat.frequency = 2
 * dosage[0].timing.repeat.period = 1
 * dosage[0].timing.repeat.periodUnit = #d
 * dosage[0].route.text = "Oral route"

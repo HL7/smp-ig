@@ -64,24 +64,21 @@ InstanceOf: DocumentReference
 Usage: #inline
 * id = "formula-1"
 * status = #"current"
-* type.text = "Validated compounding formula / monograph"
-* description = "Illustrative formula reference; the example intentionally does not include clinical manufacturing instructions."
-* content[0].attachment.contentType = #"text/html"
-* content[0].attachment.url = "https://example.org/formulas/omeprazole-2mg-ml"
-* content[0].attachment.title = "Illustrative omeprazole 2 mg/mL formula reference"
+* type.text = "Example compounding monograph"
+* insert ExampleCompoundingMonograph
 
 Instance: extemp-ingredient-api
 InstanceOf: SMPCompoundedIngredient
 Usage: #inline
 * id = "ingredient-api"
 * identifier[0].system = "http://example.org/ingredient-catalog"
-* identifier[0].value = "ING-OMEP"
+* identifier[0].value = "ING-TOPIRAMATE"
 * code.coding[0].system = $rxnorm
-* code.coding[0].code = #"7646"
-* code.coding[0].display = "omeprazole"
-* code.text = "omeprazole"
+* code.coding[0].code = #"38404"
+* code.coding[0].display = "topiramate"
+* code.text = "Topiramate powder"
 * instance[0].identifier.system = "http://example.org/source-lot"
-* instance[0].identifier.value = "API-OMEP-2026-042"
+* instance[0].identifier.value = "API-TOPIRAMATE-2026-042"
 * instance[0].expiry = "2027-03-31T23:59:59-04:00"
 * instance[0].quantity.value = 5
 * instance[0].quantity.unit = "g"
@@ -94,8 +91,8 @@ Usage: #inline
 * id = "ingredient-vehicle"
 * identifier[0].system = "http://example.org/ingredient-catalog"
 * identifier[0].value = "ING-VEHICLE-01"
-* code.text = "Oral suspension vehicle, sugar-free"
-* description = "Inactive vehicle; actual product selection and handling are pharmacy-specific."
+* code.text = "Ora-Sweet and Ora-Plus vehicle (1:1)"
+* description = "Inactive oral suspension vehicle used in this fictional preparation."
 * instance[0].identifier.system = "http://example.org/source-lot"
 * instance[0].identifier.value = "VEH-2026-118"
 * instance[0].expiry = "2027-01-31T23:59:59-05:00"
@@ -109,19 +106,19 @@ InstanceOf: SMPCompoundedMedication
 Usage: #inline
 * id = "compound-med-1"
 * extension[formulaSource].valueReference.reference = "urn:uuid:6b44f131-fd6a-5df4-867b-d82a19bbc36f"
-* extension[preparationInstructions].valueString = "Prepared according to the pharmacy-validated formula identified by formulaSource; manufacturing steps are intentionally omitted from this example."
+* extension[preparationInstructions].valueString = "Refer to the pharmacy-controlled formula and batch record for preparation details. The formulaSource attachment illustrates the monograph format."
 * extension[storageInstructions].valueString = "Follow the storage and handling directions on the dispensing pharmacy label."
 * identifier[0].system = "http://example.org/compound-lot"
 * identifier[0].value = "CMP-2026-0901"
 // RxNorm ingredient concept; the compounded strength and form are specified separately.
-* code.coding[0] = $rxnorm#7646 "omeprazole"
-* code.text = "Compoundedly prepared omeprazole 2 mg/mL oral suspension"
+* code.coding[0] = $rxnorm#38404 "topiramate"
+* code.text = "Compounded topiramate 20 mg/mL oral suspension"
 * status = #"active"
 * form.text = "Oral suspension"
 * ingredient[0].itemReference.reference = "urn:uuid:b867cab6-f2f3-5bf7-9e9e-53e93f5361e0"
-* ingredient[0].itemReference.display = "omeprazole"
+* ingredient[0].itemReference.display = "topiramate"
 * ingredient[0].isActive = true
-* ingredient[0].strength.numerator.value = 2
+* ingredient[0].strength.numerator.value = 20
 * ingredient[0].strength.numerator.unit = "mg"
 * ingredient[0].strength.numerator.system = UOM
 * ingredient[0].strength.numerator.code = #"mg"
@@ -130,7 +127,7 @@ Usage: #inline
 * ingredient[0].strength.denominator.system = UOM
 * ingredient[0].strength.denominator.code = #"mL"
 * ingredient[1].itemReference.reference = "urn:uuid:1ba7ce2f-b43e-514b-8449-0ad39265bc5e"
-* ingredient[1].itemReference.display = "Oral suspension vehicle, sugar-free"
+* ingredient[1].itemReference.display = "Ora-Sweet and Ora-Plus vehicle (1:1)"
 * ingredient[1].isActive = false
 * batch.lotNumber = "CMP-2026-0901"
 * batch.expirationDate = "2026-10-01T23:59:59-04:00"
@@ -139,15 +136,16 @@ Instance: extemp-request-1
 InstanceOf: SMPCompoundedMedicationRequest
 Usage: #inline
 * id = "request-1"
-* extension[preparationReason].valueCodeableConcept.text = "Unable to swallow solid oral dosage forms"
+* extension[preparationReason].valueCodeableConcept.text = "Unable to swallow solid oral dosage forms and needs to continue the established 20 mg/mL suspension"
 * status = #"active"
 * intent = #"order"
 * medicationReference.reference = "urn:uuid:3cdcddab-2398-5ff5-be67-5c97820d4927"
 * subject.reference = "urn:uuid:33d93910-728b-5923-8de9-c9e934dbf17a"
 * authoredOn = "2026-08-31"
 * requester.reference = "urn:uuid:6ec57711-29d7-5dd7-9816-acc8e18816bb"
-* dosageInstruction[0].text = "Take 5 mL by mouth once daily."
-* dosageInstruction[0].timing.repeat.frequency = 1
+* reasonCode[0].text = "Seizure control"
+* dosageInstruction[0].text = "Take 5 mL by mouth twice daily."
+* dosageInstruction[0].timing.repeat.frequency = 2
 * dosageInstruction[0].timing.repeat.period = 1
 * dosageInstruction[0].timing.repeat.periodUnit = #"d"
 * dosageInstruction[0].route.text = "Oral route"
@@ -159,7 +157,7 @@ Usage: #inline
 * dispenseRequest.quantity.unit = "mL"
 * dispenseRequest.quantity.system = UOM
 * dispenseRequest.quantity.code = #"mL"
-* dispenseRequest.expectedSupplyDuration.value = 24
+* dispenseRequest.expectedSupplyDuration.value = 12
 * dispenseRequest.expectedSupplyDuration.unit = "days"
 * dispenseRequest.expectedSupplyDuration.system = UOM
 * dispenseRequest.expectedSupplyDuration.code = #"d"
@@ -181,7 +179,7 @@ Usage: #inline
 * quantity.code = #"mL"
 * whenPrepared = "2026-09-01T09:15:00-04:00"
 * whenHandedOver = "2026-09-01T14:30:00-04:00"
-* dosageInstruction[0].text = "Take 5 mL by mouth once daily."
+* dosageInstruction[0].text = "Take 5 mL by mouth twice daily."
 
 Instance: extemp-statement-1
 InstanceOf: SMPCompoundedMedicationStatement
@@ -195,4 +193,5 @@ Usage: #inline
 * effectivePeriod.start = "2026-09-01"
 * dateAsserted = "2026-09-02T10:00:00-04:00"
 * informationSource.reference = "urn:uuid:6ec57711-29d7-5dd7-9816-acc8e18816bb"
-* dosage[0].text = "Take 5 mL by mouth once daily."
+* reasonCode[0].text = "Seizure control"
+* dosage[0].text = "Take 5 mL by mouth twice daily."

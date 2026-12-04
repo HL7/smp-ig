@@ -28,7 +28,7 @@ The FHIR R4 design separates the prepared product and its ingredients from the o
 | [SMPCompoundedMedicationDispense](StructureDefinition-smp-compounded-medication-dispense.html) | [US Core MedicationDispense](https://hl7.org/fhir/us/core/STU8.0.1/StructureDefinition-us-core-medicationdispense.html) | Records product, patient, performers and roles, location, authorizing order, supplied quantity, preparation/handover times, and structured directions. |
 | [SMPCompoundedMedicationStatement](StructureDefinition-smp-compounded-medication-statement.html) | [SMP MedicationStatement](StructureDefinition-smp-medicationstatement.html) | Records current use, order and dispense links, product, patient, effective period, assertion time, information source, and structured dose. |
 
-The product requires a code, status, form, and at least one ingredient. Every ingredient requires an identity and an explicit active/inactive flag; invariant `smp-extemp-1` requires at least one active ingredient. Ingredient identity can be a CodeableConcept or a reference to an compounded Substance or SMP Medication. Substance references allow source materials to be described separately from the prepared product.
+The product requires a code, status, form, and at least one ingredient. Every ingredient requires an identity and an explicit active/inactive flag; invariant `smp-extemp-1` requires at least one active ingredient. Ingredient identity can be a CodeableConcept or a reference to a compounded Substance or SMP Medication. Substance references allow source materials to be described separately from the prepared product.
 
 The order, dispense, and statement constrain `medication[x]` to a reference to the compounded Medication. Ingredient source quantities describe source containers, while `Medication.ingredient.strength` describes the ingredient's strength or concentration in the prepared product. `MedicationDispense.quantity` records the final amount supplied.
 
@@ -55,7 +55,7 @@ flowchart TB
     Order -->|medicationReference| Product
     Dispense -->|medicationReference| Product
     Product -->|ingredient| Ingredients["SMPCompoundedIngredient<br/>(active ingredient and vehicle)"]
-    Product -->|formulaSource| Formula["DocumentReference<br/>(formula revision)"]
+    Product -->|formulaSource| Formula["DocumentReference<br/>(base64-encoded example monograph PDF)"]
 ```
 
 #### Examples
@@ -63,40 +63,46 @@ flowchart TB
 The following fictional scenario provides the clinical context for the comprehensive standalone examples:
 
 <p align="center">
-    <img src="./compounded-preparations-scenario.svg" alt="Example Scenario" style="width: 100%; float: none; align: middle;"/>
+    <img src="./compounded-preparations-scenario.svg" alt="Jordan Example's compounded topiramate for seizure control, from prescription through care transition" style="width: 100%; float: none; align: middle;"/>
 </p>
 
-Jordan Example, an older adult moving between care settings, cannot swallow solid oral dosage forms. In this fictional case, Avery Clinician orders an compoundedly prepared omeprazole oral suspension. The order records why preparation is needed, identifies the intended pharmacy, and specifies the formulation and directions so the receiving care team can distinguish the liquid from other medication products.
+Jordan Example, an older adult moving between care settings, takes compounded topiramate oral suspension for seizure control and cannot swallow solid oral dosage forms. Avery Clinician renews the prescription at the established 20 mg/mL concentration so Jordan can continue using the same dose volume during the transition. The order records the indication, the reason for compounding, and the intended pharmacy.
 
-On August 31, 2026, Avery orders the illustrative 2 mg/mL formulation, with directions to take 5 mL by mouth once daily. The requested 120 mL represents 24 days at that volume. These values are synthetic exchange data, not treatment recommendations.
+On August 31, 2026, Avery orders 5 mL by mouth twice daily in this fictional case. Each 5 mL dose contains 100 mg of topiramate. The requested 120 mL represents a 12-day supply. The prescription details are illustrative exchange data.
 
-On September 1, Example Compounding Pharmacy prepares the product using its controlled formula reference, revision 3. The record identifies the active ingredient and inactive vehicle, their source container identifiers, available quantities, and expiration dates. Morgan Pharmacist reviews the product and counsels Jordan. The dispensing record identifies both the pharmacy and pharmacist, the dispensing site, preparation time, handover time, and 120 mL supplied.
+On September 1, Example Compounding Pharmacy prepares the suspension using its controlled formula. The record identifies topiramate powder and the inactive Ora-Sweet and Ora-Plus vehicle, with source container identifiers, available quantities, and expiration dates. Morgan Pharmacist reviews the product and counsels Jordan. The dispensing record identifies the pharmacy, pharmacist, dispensing site, preparation and handover times, and 120 mL supplied.
 
-The prepared product has lot `CMP-2026-0901` and an illustrative recorded discard date of October 1. Its preparation and storage notes point to the pharmacy-controlled instructions and label. Neither that date nor the example formula link establishes a validated stability period or preparation procedure.
+The prepared product has lot `CMP-2026-0901` and an illustrative recorded discard date of October 1. Its preparation note points to the pharmacy-controlled formula and batch record. The storage note points to the dispensing label.
 
 On September 2, Avery reconciles the medication during the care transition, confirming the pharmacy label, concentration, dose volume, batch, and discard date with Jordan and the pharmacy. The resulting medication statement links to the same product, order, and dispensing event. The receiving team can see what was ordered, what was supplied, and what was reported as current use without inferring that dispensing proves administration.
 
 The compounded examples represent one patient's preparation, prescription, dispensing event, and reported medication use. They demonstrate five compounded profiles and four extensions in two forms.
 
+##### Clinical data in the FHIR examples
+
+The diagram shows where the standalone examples record the indication, why compounding is needed, and how the order, supply, and reconciled use share the same patient and prepared medication.
+
+[![FHIR resources and example values for Jordan's compounded topiramate, from prescription to care transition](compounded-topiramate-fhir.svg)](compounded-topiramate-fhir.svg)
+
 ##### Example summary
 
-- **Comprehensive standalone examples:** `input/fsh/EX_SMPCompounded-comprehensive.fsh` defines 12 linked resources, each with `Usage: #example`. The [prepared Medication](Medication-extcomp-compound-med-1.html), [order](MedicationRequest-extcomp-request-1.html), [dispense](MedicationDispense-extcomp-dispense-1.html), and [reconciled medication statement](MedicationStatement-extcomp-statement-1.html) provide entry points into the scenario.
-- **Collection Bundle:** `input/fsh/EX_SMPCompoundedPrep.fsh` defines the [Compounded Preparation Example](Bundle-compounded-preparation-example.html), containing ten resources declared with `Usage: #inline`. Matching lowercase UUID URNs connect the Bundle entries; the inline resources are not separate published examples.
+- **Comprehensive standalone examples.** `input/fsh/EX_SMPExtemporaneous-comprehensive.fsh` defines 12 linked resources, each with `Usage: #example`. The [prepared Medication](Medication-extcomp-compound-med-1.html), [order](MedicationRequest-extcomp-request-1.html), [dispense](MedicationDispense-extcomp-dispense-1.html), and [reconciled medication statement](MedicationStatement-extcomp-statement-1.html) provide entry points into the scenario.
+- **Collection Bundle.** `input/fsh/EX_SMPExtemporaneousPrep.fsh` defines the [Compounded Preparation Example](Bundle-compounded-preparation-example.html), containing ten resources declared with `Usage: #inline`. Matching lowercase UUID URNs connect the Bundle entries.
 
-The Bundle presents a simpler version of the same scenario. It includes the patient, requester, pharmacy, formula reference, two ingredient Substances, Medication, MedicationRequest, MedicationDispense, and MedicationStatement. The comprehensive examples add a pharmacist and location, formula revision metadata, and a reconciliation note. The comprehensive dispense and statement include structured dosage details; their Bundle counterparts include dosage text only. Both orders include structured dosage details.
+The Bundle includes the patient, requester, pharmacy, formula reference, two ingredient Substances, Medication, MedicationRequest, MedicationDispense, and MedicationStatement. The comprehensive examples add a pharmacist, location, and reconciliation note. Both orders and the comprehensive dispense and statement include structured dosage details. The Bundle dispense and statement record the directions as text. In both example sets, `Medication.extension[formulaSource]` resolves to a DocumentReference with a generic example monograph PDF embedded as base64 in `content.attachment.data`. The PDF illustrates the types of information a controlled monograph contains.
 
 The prepared Medication uses different coding in the two examples:
 
 | Example | Medication coding | Meaning |
 | --- | --- | --- |
-| Comprehensive standalone | `http://example.org/compound-catalog#OMEP-2-SUSP` | Illustrative local code for the omeprazole 2 mg/mL oral suspension. |
-| Collection Bundle | `http://www.nlm.nih.gov/research/umls/rxnorm#7646` (`omeprazole`) | Ingredient-level RxNorm concept; it does not identify the complete formulation, concentration, or dosage form. |
+| Comprehensive standalone | `http://example.org/compound-catalog#TOPIRAMATE-20-SUSP` | Illustrative local code for the topiramate 20 mg/mL oral suspension. |
+| Collection Bundle | `http://www.nlm.nih.gov/research/umls/rxnorm#38404` (`topiramate`) | Ingredient-level RxNorm concept. Read with the separate strength and dosage form. |
 
-Both examples retain the formulation description in `Medication.code.text`, the dosage form in `Medication.form.text`, and the concentration in `Medication.ingredient.strength`. Both active-ingredient Substance resources also use RxNorm `7646`. The prescribed 5 mL volume at 2 mg/mL represents a 10 mg dose; concentration, dose volume, and total quantity supplied are distinct values.
+Both examples retain the formulation description in `Medication.code.text`, the dosage form in `Medication.form.text`, and the concentration in `Medication.ingredient.strength`. Both active-ingredient Substance resources use RxNorm `38404`.
 
 The ingredient source quantities (5 g and 500 mL) describe source containers, not amounts consumed in preparation. The 120 mL dispense quantity describes the final product supplied.
 
-The preparation reason in both orders is inability to swallow solid oral dosage forms. Neither example establishes that no equivalent commercial formulation or exact RxNorm product concept exists. The ingredient-level code in the Bundle must be interpreted with the formulation details, rather than as a complete product identifier.
+The order and medication statement record seizure control in `reasonCode`. The order's `preparationReason` extension records Jordan's inability to swallow solid oral dosage forms and need to continue the established 20 mg/mL suspension.
 
 In the comprehensive examples, patient, prescriber, pharmacy, pharmacist, and location resources provide the remaining context. `Reference(...)` links the standalone resources using resource type and ID. In the Bundle, references instead resolve against `entry.fullUrl` UUID URNs; pharmacist and location resources are omitted.
 
@@ -128,7 +134,7 @@ The inline resources below are contained in the [Compounded Preparation Example 
 
 | Extension | Published standalone example instance and element |
 | --- | --- |
-| [SMPCompoundedFormulaSource](StructureDefinition-compounded-formula-source.html) | [extcomp-compound-med-1](Medication-extcomp-compound-med-1.html), `extension[formulaSource]` |
+| [SMPCompoundedFormulaSource](StructureDefinition-compounded-formula-source.html) | [extcomp-compound-med-1](Medication-extcomp-compound-med-1.html), `extension[formulaSource]`, referencing [extcomp-formula-1](DocumentReference-extcomp-formula-1.html) |
 | [SMPCompoundedPreparationInstructions](StructureDefinition-compounded-preparation-instructions.html) | [extcomp-compound-med-1](Medication-extcomp-compound-med-1.html), `extension[preparationInstructions]` |
 | [SMPCompoundedStorageInstructions](StructureDefinition-compounded-storage-instructions.html) | [extcomp-compound-med-1](Medication-extcomp-compound-med-1.html), `extension[storageInstructions]` |
 | [SMPCompoundedPreparationReason](StructureDefinition-compounded-preparation-reason.html) | [extcomp-request-1](MedicationRequest-extcomp-request-1.html), `extension[preparationReason]` |
