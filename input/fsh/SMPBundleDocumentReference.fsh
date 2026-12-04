@@ -43,7 +43,7 @@ Description: "Example DocumentReference for an SMP medication collection bundle.
 * status = #current
 * category = http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category#clinical-note "Clinical Note"
 * type = $loinc#70006-2 "Medication Management Note"
-* subject = Reference(patient-betsysmith-johnson01)
+* subject = Reference(examplePatient)
 * date = "2026-04-27T14:30:00Z"
 * author = Reference(org-ED-Metro-Hospital)
 * content.attachment.contentType = #application/fhir+json
@@ -51,3 +51,11 @@ Description: "Example DocumentReference for an SMP medication collection bundle.
 * content.attachment.title = "SMP Medication Collection Bundle"
 * content.attachment.creation = "2026-04-27T14:30:00Z"
 * description = "Pointer to an SMP collection Bundle for medication profile search and retrieval."
+
+Instance: org-ED-Metro-Hospital
+InstanceOf: $us-core-organization
+Usage: #example
+Title: "Metro Hospital Emergency Department"
+Description: "Example organization authoring an SMP bundle DocumentReference."
+* active = true
+* name = "Metro Hospital Emergency Department"

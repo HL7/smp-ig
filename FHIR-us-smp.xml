@@ -14,6 +14,7 @@
 <artifact id="Practitioner/examplePractitioner" key="Practitioner-examplePractitioner" name="Example Practitioner - Primary Care Physician"/>
 <artifact id="DocumentReference/Example-DocumentReference-PatientSummary20250709093054" key="DocumentReference-Example-DocumentReference-PatientSummary20250709093054" name="Example-DocumentReference-PatientSummary20250709093054"/>
 <artifact id="List/smp-medlist-1" key="List-smp-medlist-1" name="Hospital Medication Administration List"/>
+<artifact id="Organization/org-ED-Metro-Hospital" key="Organization-org-ED-Metro-Hospital" name="Metro Hospital Emergency Department"/>
 <artifact id="List/smp-medlist-2" key="List-smp-medlist-2" name="Primary Care Medication List"/>
 <artifact id="StructureDefinition/smp-map-composition" key="StructureDefinition-smp-map-composition" name="SMP Composition Medication Action Plan"/>
 <artifact id="Composition/Example-SMP-MAPComposition-01" key="Composition-Example-SMP-MAPComposition-01" name="SMP Medication Action Plan for examplePatient"/>

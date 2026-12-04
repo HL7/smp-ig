@@ -5,6 +5,7 @@ Alias: $v3-ActCode = http://terminology.hl7.org/CodeSystem/v3-ActCode
 Instance: smp-medication-action-plan-bundle-example01
 InstanceOf: SMPMedicationActionPlanBundle
 Usage: #example
+Description: "Example SMP medication action plan document bundle containing a composition, patient, practitioners, medication records, a detected issue, and a patient-summary document reference."
 
 * identifier.system = "http://example.org/exampleSNF/id"
 * identifier.value = "20250702142534-Bundle"
@@ -172,6 +173,7 @@ InstanceOf: SMPMedicationActionPlan
 
 Instance: example-di01-duplicateTherapy
 InstanceOf: SMPMedicationActionPlanDetectedIssue
+Description: "Example detected issue documenting the risk of anticholinergic effects from concurrent alprazolam and metoclopramide use and a pharmacist's mitigation action."
 
 * status = #preliminary
 * code = $v3-ActCode#DUPTHPY "Duplicate Therapy Alert"
@@ -259,6 +261,7 @@ Description: "Example Metoclopramide Medication Statement"
 
 Instance: Example-DocumentReference-PatientSummary20250709093054
 InstanceOf: DocumentReference
+Description: "Example DocumentReference containing a PDF patient summary for an SMP medication action plan."
 
 * status = #current
 * type = $loinc#80797-4 "Pharmacology Plan of care note"
