@@ -7,7 +7,10 @@ Thumbs.db
 /template
 /temp
 
-_genonce.bat
+/_genonce.bat
+/_genonce.sh
+/_updatePublisher.bat
+/_updatePublisher.sh
 /.vscode
 
 # Created by https://www.toptal.com/developers/gitignore/api/rubymine+all

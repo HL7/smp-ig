@@ -34,7 +34,6 @@ Alias: $us-core-patient = http://hl7.org/fhir/us/core/StructureDefinition/us-cor
 Alias: $us-core-practitioner = http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner
 Alias: $us-core-practitionerrole = http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole
 Alias: $us-core-relatedperson = http://hl7.org/fhir/us/core/StructureDefinition/us-core-relatedperson
-Alias: $us-core-care-plan = http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan
 Alias: $us-core-documentreference = http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference
 Alias: $us-core-organization = http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization
 // SMP content profiles
@@ -42,8 +41,5 @@ Alias: $smp-medicationlist = http://hl7.org/fhir/us/smp/StructureDefinition/smp-
 Alias: $smp-medication = http://hl7.org/fhir/us/smp/StructureDefinition/smp-medication
 Alias: $smp-medicationstatement = http://hl7.org/fhir/us/smp/StructureDefinition/smp-medicationstatement
 Alias: $smp-medicationadministration = http://hl7.org/fhir/us/smp/StructureDefinition/smp-medicationadministration
-Alias: $smp-medicationactionplan = http://hl7.org/fhir/us/smp/StructureDefinition/smp-medication-action-plan
-Alias: $smp-medicationactionplandetectedissue = http://hl7.org/fhir/us/smp/StructureDefinition/smp-medication-action-plan-detected-issue
 Alias: $smp-bundle = http://hl7.org/fhir/us/smp/StructureDefinition/smp-bundle
 Alias: $smp-bundle-tx = http://hl7.org/fhir/us/smp/StructureDefinition/smp-bundle-transaction
-Alias: $smp-bundle-map = http://hl7.org/fhir/us/smp/StructureDefinition/smp-medication-action-plan-bundle

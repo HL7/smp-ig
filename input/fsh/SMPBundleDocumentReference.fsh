@@ -59,3 +59,18 @@ Title: "Metro Hospital Emergency Department"
 Description: "Example organization authoring an SMP bundle DocumentReference."
 * active = true
 * name = "Metro Hospital Emergency Department"
+
+Instance: examplePatient
+InstanceOf: Patient
+Title: "Example Patient"
+Description: "A sample US Core patient"
+
+* identifier[0]
+  * system = "http://hospital.example.com/mrn"
+  * value = "12345"
+* name[0]
+  * use = #official
+  * given[0] = "John"
+  * family = "Doe"
+* birthDate = "1960-01-01"
+* gender = #male
