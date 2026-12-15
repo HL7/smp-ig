@@ -37,7 +37,6 @@ Description: "A single package that contains a specific kind of medication list 
     Medication 0..* MS and
     MedicationRequest 0..* MS and
     MedicationDispense 0..* MS and
-    SMPMedicationActionPlanBundle 0..1 MS and
     Practitioner 0..* MS and
     PractitionerRole 0..* MS
 * entry[Patient].resource 1..1 MS
@@ -49,7 +48,6 @@ Description: "A single package that contains a specific kind of medication list 
 * entry[Medication].resource only Medication
 * entry[MedicationRequest].resource only MedicationRequest
 * entry[MedicationDispense].resource only MedicationDispense
-* entry[SMPMedicationActionPlanBundle].resource only SMPMedicationActionPlanBundle
 * entry[Practitioner].resource only Practitioner
 * entry[PractitionerRole].resource only PractitionerRole
 
@@ -84,7 +82,7 @@ Description: "Example of a Bundle resource used to transmit a patient's SMP medi
 * entry[=].resource.text.status = #generated
 * entry[=].resource.text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">A statement of an individual medication the patient is receiving</div>"
 * entry[=].resource.status = #active
-* entry[=].resource.medicationCodeableConcept = $rxnorm#428759 "metformin 250 MG Oral Tablet"
+* entry[=].resource.medicationCodeableConcept = $rxnorm#861007 "metformin hydrochloride 500 MG Oral Tablet"
 * entry[=].resource.subject.reference = "Patient/example"
 * entry[=].resource.subject.display = "US Core Example Patient"
 * entry[=].resource.effectiveDateTime = "2024-06-01"
