@@ -57,6 +57,7 @@ InstanceOf: $us-core-organization
 Usage: #example
 Title: "Metro Hospital Emergency Department"
 Description: "Example organization authoring an SMP bundle DocumentReference."
+* meta.profile[0] = Canonical($us-core-organization|8.0.1)
 * active = true
 * name = "Metro Hospital Emergency Department"
 

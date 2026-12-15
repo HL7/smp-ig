@@ -82,7 +82,7 @@ Description: "Example of a Bundle resource used to transmit a patient's SMP medi
 * entry[=].resource.text.status = #generated
 * entry[=].resource.text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">A statement of an individual medication the patient is receiving</div>"
 * entry[=].resource.status = #active
-* entry[=].resource.medicationCodeableConcept = $rxnorm#428759 "metformin 250 MG Oral Tablet"
+* entry[=].resource.medicationCodeableConcept = $rxnorm#861007 "metformin hydrochloride 500 MG Oral Tablet"
 * entry[=].resource.subject.reference = "Patient/example"
 * entry[=].resource.subject.display = "US Core Example Patient"
 * entry[=].resource.effectiveDateTime = "2024-06-01"

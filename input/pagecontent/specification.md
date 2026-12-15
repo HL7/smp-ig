@@ -95,7 +95,7 @@ In the interaction diagrams following, the Bundle versions of the updates and re
 
 <br/><br/>
 
-{% include uc1-seq.svg %}
+{% include sequence-diagram.html name="uc1-seq" %}
 
 In the initial diagram the capture of the patient medications, including both prescription and non-prescription items is performed and the information is record via a List resource and MedicationStatement resources as needed.
 
@@ -113,13 +113,13 @@ In the initial diagram the capture of the patient medications, including both pr
 
 <br/><br/>
 
-{% include uc2-seq.svg %}
+{% include sequence-diagram.html name="uc2-seq" %}
 <br/>
 
 Following the stroke event the patient is admitted to hospital, previous medications (via the list created in A.1) are reviewed and based on treatment, the hospital administration list is created. When the patient is stabilized and ready for discharge to the rehabilitation facility, the discharge list is created.
 <br/>
 
-{% include uc3-seq.svg %}
+{% include sequence-diagram.html name="uc3-seq" %}
 <br/>
 
 #### C: Skilled Nursing Facility (SNF) - Rehabilitation
@@ -134,7 +134,7 @@ Following the stroke event the patient is admitted to hospital, previous medicat
 <br/><br/>
 
 
-{% include uc4-seq.svg %}
+{% include sequence-diagram.html name="uc4-seq" %}
 
 <br/>
 
@@ -142,7 +142,7 @@ The hospital discharge list is reviewed and revised to create the administration
 
 <br/>
 
-{% include uc5-seq.svg %}
+{% include sequence-diagram.html name="uc5-seq" %}
 
 <br/>
 
@@ -159,7 +159,7 @@ When rehabilitation in the SNF is complete the patient is ready to be returned t
 
 <br/><br/>
 
-{% include uc6-seq.svg %}
+{% include sequence-diagram.html name="uc6-seq" %}
 
 <br/>
 
@@ -176,7 +176,7 @@ Back in the community, the home care team for the patient review the discharge m
 {::options parse_block_html="true" /}
 
 <br/><br/>
-{% include uc7-seq.svg %}
+{% include sequence-diagram.html name="uc7-seq" %}
 
 <br/>
 

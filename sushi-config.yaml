@@ -50,6 +50,7 @@ dependencies:
 parameters:
   shownav: 'true'
   show-inherited-invariants: false
+  pin-canonicals: pin-multiples
   path-expansion-params: '../../exp-params.json'
 copyrightYear: 2023+
 releaseLabel: STU 1

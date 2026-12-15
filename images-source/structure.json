@@ -61,7 +61,7 @@
         "medicationReference": {
           "resourceType": "<b>Medication",
           "meta.profile" : "http://hl7.org/fhir/us/smp/StructureDefinition/smp-medicationstatement",
-          "code.coding[0]": "http://snomed.info/sct/10632007",
+          "code.coding[0]": "http://snomed.info/sct/438681000124106",
           "status": "active"
         },
         "subject.reference" : "<color:red><b><u>Patient/SSN:333666999",
