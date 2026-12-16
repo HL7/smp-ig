@@ -3,7 +3,9 @@
 
 ## Local builds
 
-Use [FHIR IG Publisher 3.0.9 or newer](https://github.com/HL7/fhir-ig-publisher/releases) with the current HL7 FHIR template. With the Publisher JAR in `input-cache`, run this from the repository root:
+Use [FHIR IG Publisher 3.0.11 or newer](https://github.com/HL7/fhir-ig-publisher/releases/tag/3.0.11) with the current HL7 FHIR template. Replace any older `input-cache/publisher.jar` before rebuilding. Publisher 3.0.9 omits the `data-langs` attribute that the template's redirect script needs to open the generated English homepage at `en/index.html`.
+
+With the Publisher JAR in `input-cache`, run this from the repository root:
 
 ```sh
 java -jar input-cache/publisher.jar -ig ig.ini
