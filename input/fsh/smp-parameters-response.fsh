@@ -72,7 +72,7 @@ Description: "Example of a Parameters resource used to respond to a request a pa
 * parameter[smp-medication-data].resource.entry[=].resource.text.status = #generated
 * parameter[smp-medication-data].resource.entry[=].resource.text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">A statement of an individual medication the patient is receiving</div>"
 * parameter[smp-medication-data].resource.entry[=].resource.status = #active
-* parameter[smp-medication-data].resource.entry[=].resource.medicationCodeableConcept = $rxnorm#428759 "metformin 250 MG Oral Tablet"
+* parameter[smp-medication-data].resource.entry[=].resource.medicationCodeableConcept = $rxnorm#861007 "metformin hydrochloride 500 MG Oral Tablet"
 * parameter[smp-medication-data].resource.entry[=].resource.subject.reference = "Patient/example"
 * parameter[smp-medication-data].resource.entry[=].resource.subject.display = "US Core Example Patient"
 * parameter[smp-medication-data].resource.entry[=].resource.effectiveDateTime = "2024-06-01"

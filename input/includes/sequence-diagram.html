@@ -1,0 +1,7 @@
+{% assign diagram_file = include.name | append: '.svg' -%}
+{% capture diagram %}{% include {{ diagram_file }} %}{% endcapture -%}
+{% assign prefix = include.name | append: '-' -%}
+{% assign id_prefix = ' id="' | append: prefix -%}
+{% assign href_prefix = 'href="#' | append: prefix -%}
+{% assign url_prefix = 'url(#' | append: prefix -%}
+{{ diagram | replace: ' id="', id_prefix | replace: 'href="#', href_prefix | replace: 'url(#', url_prefix }}

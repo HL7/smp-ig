@@ -45,7 +45,7 @@ Description: "Example of a Parameters resource used to request a patient's medic
 * parameter[patient].name = "patient"
 * parameter[patient].resource.id = "patient-req-1"
 * parameter[patient].resource.resourceType = "Patient"
-* parameter[patient].resource.meta.profile = $us-core-patient
+* parameter[patient].resource.meta.profile = Canonical($us-core-patient|8.0.1)
 * parameter[patient].resource.text.status = #generated
 * parameter[patient].resource.text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">August Samuels</div>"
 * parameter[patient].resource.identifier.type = $v2-0203#SS "Social Security number"

@@ -80,7 +80,7 @@ Description: "Example of a Bundle resource used to create a medication list with
 * entry[=].resource.text.status = #generated
 * entry[=].resource.text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">A statement of an individual medication the patient is receiving</div>"
 * entry[=].resource.status = #active
-* entry[=].resource.medicationCodeableConcept = $rxnorm#428759 "metformin 250 MG Oral Tablet"
+* entry[=].resource.medicationCodeableConcept = $rxnorm#861007 "metformin hydrochloride 500 MG Oral Tablet"
 * entry[=].resource.subject.reference = "Patient/example"
 * entry[=].resource.subject.display = "US Core Example Patient"
 * entry[=].resource.effectiveDateTime = "2024-06-01"
@@ -126,7 +126,7 @@ Description: "Example of a Bundle resource used to create multiple medication li
 * entry[=].resource.text.status = #generated
 * entry[=].resource.text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Metformin from admission list</div>"
 * entry[=].resource.status = #active
-* entry[=].resource.medicationCodeableConcept = $rxnorm#428759 "metformin 250 MG Oral Tablet"
+* entry[=].resource.medicationCodeableConcept = $rxnorm#861007 "metformin hydrochloride 500 MG Oral Tablet"
 * entry[=].resource.subject.reference = "Patient/example"
 * entry[=].resource.subject.display = "US Core Example Patient"
 * entry[=].resource.effectiveDateTime = "2024-06-01"
@@ -167,7 +167,7 @@ Description: "Example of a Bundle resource used to create multiple medication li
 * entry[=].resource.text.status = #generated
 * entry[=].resource.text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Metformin continued on discharge</div>"
 * entry[=].resource.status = #active
-* entry[=].resource.medicationCodeableConcept = $rxnorm#428759 "metformin 250 MG Oral Tablet"
+* entry[=].resource.medicationCodeableConcept = $rxnorm#861007 "metformin hydrochloride 500 MG Oral Tablet"
 * entry[=].resource.subject.reference = "Patient/example"
 * entry[=].resource.subject.display = "US Core Example Patient"
 * entry[=].resource.effectiveDateTime = "2024-06-01"

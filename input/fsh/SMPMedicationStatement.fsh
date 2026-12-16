@@ -64,7 +64,7 @@ Description: "Example of a MedicationStatement resource in a patient's SMP list"
 * meta.profile = "http://hl7.org/fhir/us/smp/StructureDefinition/smp-medicationstatement"
 
 * status = #active
-* medicationCodeableConcept = $rxnorm#428759
+* medicationCodeableConcept = $rxnorm#861007 "metformin hydrochloride 500 MG Oral Tablet"
 * subject.reference = "Patient/example"
 * effectiveDateTime = "2024-06-01"
 * dateAsserted = "2024-07-01"
