@@ -6,9 +6,30 @@
 <artifactPageExtension value="-definitions"/>
 <artifactPageExtension value="-examples"/>
 <artifactPageExtension value="-mappings"/>
+<artifact id="StructureDefinition/compounded-formula-source" key="StructureDefinition-compounded-formula-source" name="Compounded Formula Source"/>
+<artifact id="DocumentReference/extcomp-formula-1" key="DocumentReference-extcomp-formula-1" name="Compounded Preparation - DocumentReference (formula-1)"/>
+<artifact id="Location/extcomp-location" key="Location-extcomp-location" name="Compounded Preparation - Location (location)"/>
+<artifact id="Medication/extcomp-compound-med-1" key="Medication-extcomp-compound-med-1" name="Compounded Preparation - Medication (compound-med-1)"/>
+<artifact id="MedicationDispense/extcomp-dispense-1" key="MedicationDispense-extcomp-dispense-1" name="Compounded Preparation - MedicationDispense (dispense-1)"/>
+<artifact id="MedicationRequest/extcomp-request-1" key="MedicationRequest-extcomp-request-1" name="Compounded Preparation - MedicationRequest (request-1)"/>
+<artifact id="MedicationStatement/extcomp-statement-1" key="MedicationStatement-extcomp-statement-1" name="Compounded Preparation - MedicationStatement (statement-1)"/>
+<artifact id="Organization/extcomp-pharmacy-1" key="Organization-extcomp-pharmacy-1" name="Compounded Preparation - Organization - pharmacy-1"/>
+<artifact id="Patient/extcomp-patient-1" key="Patient-extcomp-patient-1" name="Compounded Preparation - Patient (patient-1)"/>
+<artifact id="Practitioner/extcomp-pharmacist" key="Practitioner-extcomp-pharmacist" name="Compounded Preparation - Practitioner (pharmacist)"/>
+<artifact id="Practitioner/extcomp-requester-1" key="Practitioner-extcomp-requester-1" name="Compounded Preparation - Practitioner - requester-1"/>
+<artifact id="Substance/extcomp-ingredient-api" key="Substance-extcomp-ingredient-api" name="Compounded Preparation - Substance (ingredient-api)"/>
+<artifact id="Substance/extcomp-ingredient-vehicle" key="Substance-extcomp-ingredient-vehicle" name="Compounded Preparation - Substance (ingredient-vehicle)"/>
+<artifact id="Bundle/compounded-preparation-example" key="Bundle-compounded-preparation-example" name="Compounded Preparation Example"/>
+<artifact id="StructureDefinition/compounded-preparation-instructions" key="StructureDefinition-compounded-preparation-instructions" name="Compounded Preparation Instructions"/>
+<artifact id="StructureDefinition/compounded-preparation-reason" key="StructureDefinition-compounded-preparation-reason" name="Compounded Preparation Reason"/>
+<artifact id="StructureDefinition/compounded-storage-instructions" key="StructureDefinition-compounded-storage-instructions" name="Compounded Storage Instructions"/>
 <artifact id="Patient/examplePatient" key="Patient-examplePatient" name="Example Patient"/>
 <artifact id="List/smp-medlist-1" key="List-smp-medlist-1" name="Hospital Medication Administration List"/>
-<artifact id="Organization/org-ED-Metro-Hospital" key="Organization-org-ED-Metro-Hospital" name="Metro Hospital Emergency Department"/>
+<artifact id="StructureDefinition/smp-compounded-ingredient" key="StructureDefinition-smp-compounded-ingredient" name="PACIO Compounded Preparation Ingredient"/>
+<artifact id="StructureDefinition/smp-compounded-medication" key="StructureDefinition-smp-compounded-medication" name="PACIO Compounded Preparation Medication"/>
+<artifact id="StructureDefinition/smp-compounded-medication-dispense" key="StructureDefinition-smp-compounded-medication-dispense" name="PACIO Compounded Preparation MedicationDispense"/>
+<artifact id="StructureDefinition/smp-compounded-medication-request" key="StructureDefinition-smp-compounded-medication-request" name="PACIO Compounded Preparation MedicationRequest"/>
+<artifact id="StructureDefinition/smp-compounded-medication-statement" key="StructureDefinition-smp-compounded-medication-statement" name="PACIO Compounded Preparation MedicationStatement"/>
 <artifact id="List/smp-medlist-2" key="List-smp-medlist-2" name="Primary Care Medication List"/>
 <artifact id="OperationDefinition/smp-operation-retrieve" key="OperationDefinition-smp-operation-retrieve" name="SMP Operation Retrieve"/>
 <artifact id="OperationDefinition/smp-operation-submit" key="OperationDefinition-smp-operation-submit" name="SMP Operation Submit"/>
@@ -23,6 +44,7 @@
 <artifact id="StructureDefinition/smp-medication-list" key="StructureDefinition-smp-medication-list" name="Standardized Medication Profile - Medication List"/>
 <artifact id="StructureDefinition/smp-medicationadministration" key="StructureDefinition-smp-medicationadministration" name="Standardized Medication Profile - MedicationAdministration"/>
 <artifact id="StructureDefinition/smp-medicationstatement" key="StructureDefinition-smp-medicationstatement" name="Standardized Medication Profile - MedicationStatement"/>
+<artifact id="Organization/org-ED-Metro-Hospital" key="Organization-org-ED-Metro-Hospital" name="org-ED-Metro-Hospital"/>
 <artifact id="Bundle/smp-bundle-1" key="Bundle-smp-bundle-1" name="smp-bundle-1"/>
 <artifact id="DocumentReference/smp-bundle-documentreference-example" key="DocumentReference-smp-bundle-documentreference-example" name="smp-bundle-documentreference-example"/>
 <artifact id="Bundle/smp-bundle-tx-1" key="Bundle-smp-bundle-tx-1" name="smp-bundle-tx-1"/>

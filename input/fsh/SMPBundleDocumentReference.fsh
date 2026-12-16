@@ -52,14 +52,14 @@ Description: "Example DocumentReference for an SMP medication collection bundle.
 * content.attachment.creation = "2026-04-27T14:30:00Z"
 * description = "Pointer to an SMP collection Bundle for medication profile search and retrieval."
 
-Instance: org-ED-Metro-Hospital
-InstanceOf: $us-core-organization
-Usage: #example
-Title: "Metro Hospital Emergency Department"
-Description: "Example organization authoring an SMP bundle DocumentReference."
-* meta.profile[0] = Canonical($us-core-organization|8.0.1)
-* active = true
-* name = "Metro Hospital Emergency Department"
+// Instance: org-ED-Metro-Hospital
+// InstanceOf: $us-core-organization
+// Usage: #example
+// Title: "Metro Hospital Emergency Department"
+// Description: "Example organization authoring an SMP bundle DocumentReference."
+// * meta.profile[0] = Canonical($us-core-organization|8.0.1)
+// * active = true
+// * name = "Metro Hospital Emergency Department"
 
 Instance: examplePatient
 InstanceOf: Patient
