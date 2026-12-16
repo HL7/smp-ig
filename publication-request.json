@@ -2,11 +2,11 @@
   "package-id": "hl7.fhir.us.smp",
   "version": "1.0.0",
   "path": "http://hl7.org/fhir/us/smp/STU1",
-  "mode": "milestone",
+  "mode": "working",
   "status": "trial-use",
   "sequence": "STU1",
-  "desc": "This is the STU 1 version of the Standardized Medication Profile (SMP) FHIR IG published in January 2025. It is sponsored by the HL7 Pharmacy Work Group",
-  "descmd": "This is the STU 1 version of the Standardized Medication Profile (SMP) FHIR IG published in January 2025. It is sponsored by the  HL7 Pharmacy Work Group",
+  "desc": "The HL7 FHIR Standardized Medication Profile (SMP) Implementation Guide defines a way to transmit medication/drug information that supports medication reconciliation.",
+  "descmd": "The HL7 FHIR Standardized Medication Profile (SMP) Implementation Guide defines a way to transmit medication/drug information that supports medication reconciliation.",
   "changes":"changes.html",
   "first":false
 }
