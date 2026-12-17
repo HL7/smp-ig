@@ -1,4 +1,4 @@
-// Shared attachment for the standalone and Bundle examples.
+// Attachment for the referenced monograph example.
 // Source PDF: docs/examples/compounding-monograph-example.pdf
 RuleSet: ExampleCompoundingMonograph
 * masterIdentifier.system = "http://example.org/monograph-id"

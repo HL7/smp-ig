@@ -1,36 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<specification xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ballotUrl="http://hl7.org/fhir/us/smp/2024Sep" ciUrl="https://build.fhir.org/ig/HL7/smp-ig" defaultVersion="1.0.1" defaultWorkgroup="pharm" gitUrl="https://github.com/HL7/smp-ig" url="http://hl7.org/fhir/us/smp">
+<specification xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ballotUrl="http://hl7.org/fhir/us/smp/2024Sep" ciUrl="https://build.fhir.org/ig/HL7/smp-ig" defaultVersion="1.0.0" defaultWorkgroup="pharm" gitUrl="https://github.com/HL7/smp-ig" url="http://hl7.org/fhir/us/smp">
 <version code="current" url="https://build.fhir.org/ig/HL7/smp-ig"/>
-<version code="1.0.1" url="http://hl7.org/fhir/us/smp/STU1"/>
 <version code="1.0.0" url="http://hl7.org/fhir/us/smp/STU1"/>
 <version code="1.0.0-ballot" url="http://hl7.org/fhir/us/smp/2024Sep"/>
 <artifactPageExtension value="-definitions"/>
 <artifactPageExtension value="-examples"/>
 <artifactPageExtension value="-mappings"/>
+<artifact id="Practitioner/extcomp-requester-1" key="Practitioner-extcomp-requester-1" name="Avery Clinician"/>
+<artifact id="PractitionerRole/extcomp-snf-role" key="PractitionerRole-extcomp-snf-role" name="Avery Clinician at the sending SNF"/>
 <artifact id="StructureDefinition/compounded-formula-source" key="StructureDefinition-compounded-formula-source" name="Compounded Formula Source"/>
-<artifact id="DocumentReference/extcomp-formula-1" key="DocumentReference-extcomp-formula-1" name="Compounded Preparation - DocumentReference (formula-1)"/>
-<artifact id="Location/extcomp-location" key="Location-extcomp-location" name="Compounded Preparation - Location (location)"/>
-<artifact id="Medication/extcomp-compound-med-1" key="Medication-extcomp-compound-med-1" name="Compounded Preparation - Medication (compound-med-1)"/>
-<artifact id="MedicationDispense/extcomp-dispense-1" key="MedicationDispense-extcomp-dispense-1" name="Compounded Preparation - MedicationDispense (dispense-1)"/>
-<artifact id="MedicationRequest/extcomp-request-1" key="MedicationRequest-extcomp-request-1" name="Compounded Preparation - MedicationRequest (request-1)"/>
-<artifact id="MedicationStatement/extcomp-statement-1" key="MedicationStatement-extcomp-statement-1" name="Compounded Preparation - MedicationStatement (statement-1)"/>
-<artifact id="Organization/extcomp-pharmacy-1" key="Organization-extcomp-pharmacy-1" name="Compounded Preparation - Organization - pharmacy-1"/>
-<artifact id="Patient/extcomp-patient-1" key="Patient-extcomp-patient-1" name="Compounded Preparation - Patient (patient-1)"/>
-<artifact id="Practitioner/extcomp-pharmacist" key="Practitioner-extcomp-pharmacist" name="Compounded Preparation - Practitioner (pharmacist)"/>
-<artifact id="Practitioner/extcomp-requester-1" key="Practitioner-extcomp-requester-1" name="Compounded Preparation - Practitioner - requester-1"/>
-<artifact id="Substance/extcomp-ingredient-api" key="Substance-extcomp-ingredient-api" name="Compounded Preparation - Substance (ingredient-api)"/>
-<artifact id="Substance/extcomp-ingredient-vehicle" key="Substance-extcomp-ingredient-vehicle" name="Compounded Preparation - Substance (ingredient-vehicle)"/>
-<artifact id="Bundle/compounded-preparation-example" key="Bundle-compounded-preparation-example" name="Compounded Preparation Example"/>
-<artifact id="StructureDefinition/compounded-preparation-instructions" key="StructureDefinition-compounded-preparation-instructions" name="Compounded Preparation Instructions"/>
 <artifact id="StructureDefinition/compounded-preparation-reason" key="StructureDefinition-compounded-preparation-reason" name="Compounded Preparation Reason"/>
-<artifact id="StructureDefinition/compounded-storage-instructions" key="StructureDefinition-compounded-storage-instructions" name="Compounded Storage Instructions"/>
+<artifact id="Medication/extcomp-compound-med-1" key="Medication-extcomp-compound-med-1" name="Compounded topiramate 20 mg/mL oral suspension"/>
+<artifact id="MedicationStatement/extcomp-amlodipine" key="MedicationStatement-extcomp-amlodipine" name="Current amlodipine use at transfer"/>
+<artifact id="MedicationStatement/extcomp-statement-1" key="MedicationStatement-extcomp-statement-1" name="Current compounded topiramate use at transfer"/>
+<artifact id="MedicationStatement/extcomp-metoprolol" key="MedicationStatement-extcomp-metoprolol" name="Current metoprolol use at transfer"/>
+<artifact id="Organization/extcomp-hha" key="Organization-extcomp-hha" name="Example Home Health Agency"/>
 <artifact id="Patient/examplePatient" key="Patient-examplePatient" name="Example Patient"/>
+<artifact id="Organization/extcomp-snf" key="Organization-extcomp-snf" name="Example Skilled Nursing Facility"/>
+<artifact id="MedicationRequest/extcomp-request-1" key="MedicationRequest-extcomp-request-1" name="Existing SNF order for compounded topiramate"/>
 <artifact id="List/smp-medlist-1" key="List-smp-medlist-1" name="Hospital Medication Administration List"/>
-<artifact id="StructureDefinition/smp-compounded-ingredient" key="StructureDefinition-smp-compounded-ingredient" name="PACIO Compounded Preparation Ingredient"/>
+<artifact id="DocumentReference/extcomp-formula-1" key="DocumentReference-extcomp-formula-1" name="Illustrative compounding monograph"/>
+<artifact id="Patient/extcomp-patient-1" key="Patient-extcomp-patient-1" name="Jordan Example"/>
+<artifact id="List/extcomp-transfer-list" key="List-extcomp-transfer-list" name="Jordan Example's transfer medication list"/>
+<artifact id="Practitioner/extcomp-hha-np" key="Practitioner-extcomp-hha-np" name="Morgan Rivera"/>
+<artifact id="PractitionerRole/extcomp-hha-role" key="PractitionerRole-extcomp-hha-role" name="Morgan Rivera, nurse practitioner at the receiving HHA"/>
 <artifact id="StructureDefinition/smp-compounded-medication" key="StructureDefinition-smp-compounded-medication" name="PACIO Compounded Preparation Medication"/>
-<artifact id="StructureDefinition/smp-compounded-medication-dispense" key="StructureDefinition-smp-compounded-medication-dispense" name="PACIO Compounded Preparation MedicationDispense"/>
 <artifact id="StructureDefinition/smp-compounded-medication-request" key="StructureDefinition-smp-compounded-medication-request" name="PACIO Compounded Preparation MedicationRequest"/>
-<artifact id="StructureDefinition/smp-compounded-medication-statement" key="StructureDefinition-smp-compounded-medication-statement" name="PACIO Compounded Preparation MedicationStatement"/>
 <artifact id="List/smp-medlist-2" key="List-smp-medlist-2" name="Primary Care Medication List"/>
 <artifact id="OperationDefinition/smp-operation-retrieve" key="OperationDefinition-smp-operation-retrieve" name="SMP Operation Retrieve"/>
 <artifact id="OperationDefinition/smp-operation-submit" key="OperationDefinition-smp-operation-submit" name="SMP Operation Submit"/>
@@ -38,6 +33,7 @@
 <artifact id="StructureDefinition/smp-parameters-query" key="StructureDefinition-smp-parameters-query" name="SMP Parameters - Query"/>
 <artifact id="StructureDefinition/smp-parameters-response" key="StructureDefinition-smp-parameters-response" name="SMP Parameters - Response"/>
 <artifact id="StructureDefinition/smp-parameters-submit" key="StructureDefinition-smp-parameters-submit" name="SMP Parameters - Submit"/>
+<artifact id="Bundle/compounded-preparation-example" key="Bundle-compounded-preparation-example" name="SNF-to-home-health medication list with a compounded medication"/>
 <artifact id="StructureDefinition/smp-bundle-documentreference" key="StructureDefinition-smp-bundle-documentreference" name="Standardized Medication Profile - Bundle DocumentReference"/>
 <artifact id="StructureDefinition/smp-bundle" key="StructureDefinition-smp-bundle" name="Standardized Medication Profile - Bundle Medication List"/>
 <artifact id="StructureDefinition/smp-bundle-transaction" key="StructureDefinition-smp-bundle-transaction" name="Standardized Medication Profile - Bundle Medication List Maintenance"/>

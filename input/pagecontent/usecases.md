@@ -47,6 +47,25 @@ Healthcare Setting A transfers the patient to Healthcare Setting B. When the pat
 
 Healthcare Setting B releases the patient to the community. When the patient or their family , the clinicians can retrieve the results from the functional status assessment instruments that were performed on the patient at Healthcare Setting A and Healthcare Setting B, as part of the transfer summary, using the profiles for exchanging medical data defined in this Implementation Guide.
 
+#### Transfer with a compounded medication
+
+[Jordan Example](Patient-extcomp-patient-1.html) has a history of hypertension, seizures, and difficulty swallowing. Jordan is transferring from [Example Skilled Nursing Facility](Organization-extcomp-snf.html) to [Example Home Health Agency](Organization-extcomp-hha.html) for care at home.
+
+While at the SNF, [Avery Clinician](Practitioner-extcomp-requester-1.html) ordered compounded topiramate 20 mg/mL oral suspension because Jordan has difficulty swallowing solid topiramate. Jordan already takes 5 mL (100 mg) by mouth twice daily for seizure control. Jordan also takes metoprolol tartrate 25 mg by mouth twice daily and amlodipine 5 mg by mouth daily for hypertension.
+
+On September 2, 2026, the SNF sends Jordan's [SMP transfer medication list](List-extcomp-transfer-list.html) to the home health agency. The list includes a current medication statement for each prescription drug. The topiramate statement links to the compounded formulation and Avery's original SNF order. The formulation links to a monograph supplied as supporting information.
+
+At intake, [Morgan Rivera, the home health nurse practitioner](PractitionerRole-extcomp-hha-role.html), takes over medication management. Morgan reviews the transferred list with Jordan, including the topiramate concentration and dose volume, and uses the list to reconcile the medications Jordan is taking at home. See the [compounded preparation design and examples](compounded-preparations.html).
+
+
+<pre class="mermaid">
+sequenceDiagram
+    participant SNF as Skilled nursing facility
+    participant HHA as Home health agency
+    SNF->>HHA: Share the SMP transfer medication list
+    Note over SNF,HHA: Metoprolol, amlodipine, and compounded topiramate
+    Note over HHA: Morgan uses the list and supporting order and monograph at intake
+</pre>
 
 ### Workflow
 
