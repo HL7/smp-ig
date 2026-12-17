@@ -96,7 +96,7 @@ InstanceOf: SMPCompoundedMedication
 Usage: #example
 Title: "Compounded topiramate 20 mg/mL oral suspension"
 Description: "The final formulation referenced by the topiramate statement and original SNF order."
-* code = http://example.org/compound-catalog#TOPIRAMATE-20-SUSP "Topiramate 20 mg/mL oral suspension"
+* code = $rxnorm#38404 "topiramate"
 * code.text = "Compounded topiramate 20 mg/mL oral suspension"
 * status = #active
 * form.text = "Oral suspension"

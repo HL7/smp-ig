@@ -32,12 +32,18 @@ flowchart TD
     List["SMP Medication List"] -->|"entry.item"| Standard["SMP MedicationStatement for a standard drug"]
     List -->|"entry.item"| Compound["SMP MedicationStatement for the compound"]
     Compound -->|"medicationReference"| Product["SMP Compounded Medication"]
-    Compound -.->|"basedOn (optional)"| Order["Existing SNF order"]
+    Compound -.->|"basedOn (optional)"| Order["SMP MedicationRequest&lt;br/&gt;Compounded medication order"]
     Order -->|"medicationReference"| Product
     Product -.->|"formulaSource (optional)"| Doc["DocumentReference for the monograph"]
 </pre>
 
 #### SNF-to-home-health example
+
+<figure>
+  <a href="snf-to-home-health-workflow.svg">
+    <img src="snf-to-home-health-workflow.svg" alt="Jordan Example transfers from Avery Clinician's skilled nursing facility to Morgan Rivera at the home health agency. The facility sends one SMP list containing metoprolol, amlodipine, and compounded topiramate, along with the original topiramate order and monograph. Morgan reviews the list with Jordan and checks the topiramate concentration and dose volume." style="display: block; width: 100%; height: auto;" />
+  </a>
+</figure>
 
 The [Jordan Example use case](usecases.html#transfer-with-a-compounded-medication) illustrates a transfer list with two standard prescription medications and one compound already in use. The [SMP collection Bundle](Bundle-compounded-preparation-example.html) packages the same SNF resources shown individually below. Relative references resolve within the collection using the shared FHIR base in the entries' `fullUrl` values. See [FHIR R4 bundle reference resolution]({{site.data.fhir.path}}bundle.html#references).
 
